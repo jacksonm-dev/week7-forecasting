@@ -40,7 +40,7 @@ My model's MAE was 6.59, which is 0.59 off of 6.0, or about 10% above the ceilin
 |---|---|
 | Bigger keras model | 6.49 |
 | Smaller keras model | 6.59 |
-| Better formula | 6.59 |
+| Regression + day of week | 6.59 |
 | Seasonal naive | 8.99 |
 | Naive | 14.25 |
 | Linear regression | 14.58 |
