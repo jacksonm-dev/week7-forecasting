@@ -33,7 +33,7 @@ My output for linear regression model mae was 14.58, which is worse than naive a
 
 My model's MAE was 6.59, which is 0.59 off of 6.0, or about 10% above the ceiling. That gap is only about 0.6 orders per day. This tells me there is very little room left to improve: the model already knows the trend and the day of the week, so almost all of the remaining error is random noise that no model can predict. Trying to improve it further wouldn't be worth it.
 
-# Week 8 Capstone: Complete Quantitative AI system
+# Week 8 Capstone: Complete Quantitative AI System
 
 ## Full MAE Results
 | Model | MAE |
@@ -50,13 +50,14 @@ My model's MAE was 6.59, which is 0.59 off of 6.0, or about 10% above the ceilin
 ### 4.1 Did the neural network win?
 Compare it honestly to the straight line from Part 1. Is the difference big enough to mean anything, given that the noise floor is around 6.4?
 
-The neural network tied with the better formula from part 1. Every run gives something a little different, but on my last run it tied perfectly. The neural network model that had a larger number of neurons in it was slightly better, with an MAE of .1 lower. Compared to the "straight line from part 1" (I think it's referring to the linear regression formula), the neural network was much more accurate and had a 2x better MAE. If we are comparing the neural network to the better formula from part 1, the difference in MAE was negligible. Even with the better model scoring .1 MAE lower, we can give it up to run-to-run noise. Both models are only about .1-.2 above the noise floor of 6.4, so there is almost nothing to improve.
+The neural network tied with the regression + day of week from part 1. Every run gives something a little different, but on my last run it tied perfectly. The neural network model that had a larger number of neurons in it was slightly better, with an MAE of .1 lower. Compared to the "straight line from part 1" (I think it's referring to the linear regression formula), the neural network was much more accurate and had a 2x better MAE. If we are comparing the neural network to the regression + day of week from part 1, the difference in MAE was negligible. Even with the better model scoring .1 MAE lower, we can give it up to run-to-run noise. Both models are only about .1-.2 above the noise floor of 6.4, so there is almost nothing to improve.
 
 ### 4.2 What actually made the difference?
 Look at your own numbers:
 - Neural network **with** the weekday feature: around 6.6
 - Neural network **without** it: around 14.5
 - Linear model **with** it: around 6.6
+
 Which mattered more -- the model you chose, or what you fed it? Say what implies for how you would spend your time on a real project.
 
 What you feed the model is definitely more important than which model you choose. Changing the model from linear to network did not change the MAE at all; they were tied. Adding the weekday feature cut it from 14.92 to 6.59, more than half the error. If neither model performs well without the weekday feature, we can't argue that a neural network can magically give better results than non-neural models.
